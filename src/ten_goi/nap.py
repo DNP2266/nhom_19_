@@ -6,7 +6,7 @@ import sys
 DATASET = "tsiaras/uk-road-safety-accidents-and-vehicles"
 
 # data/raw is created beside this script, regardless of the terminal's cwd.
-PROJECT_DIR = Path(__file__).resolve().parent
+PROJECT_DIR = Path(__file__).resolve().parent.parent.parent
 RAW_DIR = PROJECT_DIR / "data" / "raw"
 
 
@@ -37,9 +37,10 @@ def main():
         # KaggleHub can download public datasets without an API token.
         # output_dir directs the downloaded/extracted files into data/raw.
         downloaded_path = kagglehub.dataset_download(
-            DATASET,
-            output_dir=str(RAW_DIR),
-        )
+    DATASET,
+    output_dir=str(RAW_DIR),
+    force_download=True
+)
     except Exception as error:
         print("\nTai dataset that bai.")
         print(f"Chi tiet loi: {error}")
