@@ -1,0 +1,5 @@
+Accident_Index,Accident_Severity,Date,Day_of_Week,Time,Road_Type,Speed_limit,Number_of_Casualties,Number_of_Vehicles,Year
+200501BS00001,Slight,2005-01-04,Tuesday,08:15,Single carriageway,30,1,2,2005
+200501BS00002,Serious,2005-01-05,Wednesday,17:30,Dual carriageway,60,2,2,2005
+200501BS00003,Fatal,2005-01-06,Thursday,21:45,Roundabout,40,1,1,2005
+200501BS99999,Slight,2005-01-07,Friday,12:00,Single carriageway,30,1,1,2005

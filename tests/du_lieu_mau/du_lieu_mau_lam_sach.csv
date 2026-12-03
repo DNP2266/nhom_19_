@@ -1,0 +1,7 @@
+Accident_Index,Accident_Severity,Date,Day_of_Week,Time,Road_Type,Speed_limit,Number_of_Casualties,Number_of_Vehicles,Vehicle_Reference,Vehicle_Type,Age_Band_of_Driver,Sex_of_Driver,Journey_Purpose_of_Driver,Urban_or_Rural_Area,Carriageway_Hazards,Age_of_Vehicle,make,Year
+200501BS00001,Slight,2005-01-04,Tuesday,17:30,Single carriageway,30,1,2,1,Car,26 - 35,Male,Journey as part of work,Urban,None,3,FORD,2005
+200501BS00001,Slight,2005-01-04,Tuesday,17:30,Single carriageway,30,1,2,1,Car,26 - 35,Male,Journey as part of work,Urban,None,3,FORD,2005
+200501BS00002,Serious,2005-01-05,Wednesday,08:15,Dual carriageway,60 mph,2,2,1,Pedal cycle,36 - 45,Not known,Other/Not known (2005-10),Rural,,5,vw,2005
+200501BS00003,Fatal,2005-01-06,Thursday,21:45,Roundabout,Data missing or out of range,1,1,1,Motorcycle 50cc and under,Data missing or out of range,Female,Commuting to/from work,Unallocated,None,-2,  mercedes-benz ,2005
+200501BS00004,slight,2005-01-07,,17:30,Single carriageway,40,1,1,1,Car,46 - 55,Male,Not known,Urban,None,7,BMW,2005
+200501BS00005,Slight,2005-01-08,Saturday,25:99,Single carriageway,50,1,2,1,Van / Goods 3.5 tonnes mgw or under,56 - 65,Female,Other,Rural,None,9,,2005

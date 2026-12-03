@@ -1,1 +1,302 @@
-# Khai báo đường dẫn dữ liệu và tham số tại đây.
+# Cau hinh du an phan tich du lieu tai nan giao thong va phuong tien (UK)
+nhom: "07"
+thanh_vien: []
+cau_hoi: >
+  So vu tai nan theo gio trong tuan tap trung vao nhung khung gio nao,
+  va muc tap trung do khac nhau ra sao giua cac loai duong va loai phuong tien?
+seed: 20262
+
+duong_dan:
+  du_lieu_tho_tai_nan: "data/raw/Accident_Information.csv"
+  du_lieu_tho_phuong_tien: "data/raw/Vehicle_Information.csv"
+  thu_muc_ngoai: "data/external"
+  thu_muc_trung_gian: "data/interim"
+  thu_muc_sach: "data/processed"
+  du_lieu_sach: "data/processed/du_lieu_sach.parquet"
+  thu_muc_ket_qua: "ket_qua"
+  thu_muc_hinh: "ket_qua/hinh"
+  thu_muc_bang: "ket_qua/bang"
+  tep_tom_tat: "ket_qua/tom_tat.json"
+  tep_nhat_ky: "ket_qua/nhat_ky.log"
+
+lam_sach:
+  cot_bat_buoc:
+    - "Accident_Index"
+    - "Accident_Severity"
+    - "Date"
+    - "Day_of_Week"
+    - "Time"
+    - "Road_Type"
+    - "Speed_limit"
+    - "Number_of_Casualties"
+    - "Number_of_Vehicles"
+    - "Vehicle_Reference"
+    - "Vehicle_Type"
+    - "Age_Band_of_Driver"
+    - "Sex_of_Driver"
+
+  cot_khoa:
+    - "Accident_Index"
+    - "Vehicle_Reference"
+
+  cot_ngay:
+    - "Date"
+
+  cot_gio:
+    - "Time"
+
+  dinh_dang_ngay:
+    - "%Y-%m-%d"
+    - "%d/%m/%Y"
+
+  chuoi_thieu_an:
+    - "Data missing or out of range"
+    - "NA"
+    - "N/A"
+    - "null"
+    - "NULL"
+    - "nan"
+    - "NaN"
+    - ""
+
+  cot_dien_khong_co:
+    - "Carriageway_Hazards"
+    - "Special_Conditions_at_Site"
+    - "Hit_Object_in_Carriageway"
+    - "Hit_Object_off_Carriageway"
+    - "Skidding_and_Overturning"
+
+  gia_tri_mac_dinh_khong_co: "None"
+  gia_tri_mac_dinh_danh_muc: "Unknown"
+
+  cot_so:
+    Speed_limit:
+      min: 5.0
+      max: 100.0
+      kieu: "int"
+      chien_luoc_dien: "median"
+    Number_of_Casualties:
+      min: 1.0
+      max: 200.0
+      kieu: "int"
+      chien_luoc_dien: "median"
+    Number_of_Vehicles:
+      min: 1.0
+      max: 200.0
+      kieu: "int"
+      chien_luoc_dien: "median"
+    Vehicle_Reference:
+      min: 1.0
+      max: 200.0
+      kieu: "int"
+      chien_luoc_dien: "median"
+    Year:
+      min: 1990.0
+      max: 2030.0
+      kieu: "int"
+      chien_luoc_dien: "median"
+    Age_of_Vehicle:
+      min: 0.0
+      max: 120.0
+      kieu: "float"
+      chien_luoc_dien: "median"
+    Engine_Capacity_.CC.:
+      min: 10.0
+      max: 30000.0
+      kieu: "float"
+      chien_luoc_dien: "median"
+    Driver_IMD_Decile:
+      min: 1.0
+      max: 10.0
+      kieu: "float"
+      chien_luoc_dien: "median"
+    Latitude:
+      min: 49.0
+      max: 61.5
+      kieu: "float"
+      chien_luoc_dien: "median_theo_nhom"
+      nhom: "Police_Force"
+    Longitude:
+      min: -9.0
+      max: 2.5
+      kieu: "float"
+      chien_luoc_dien: "median_theo_nhom"
+      nhom: "Police_Force"
+    1st_Road_Number:
+      min: 0.0
+      max: 99999.0
+      kieu: "float"
+      chien_luoc_dien: "median"
+    2nd_Road_Number:
+      min: 0.0
+      max: 99999.0
+      kieu: "float"
+      chien_luoc_dien: "median"
+    Did_Police_Officer_Attend_Scene_of_Accident:
+      min: 1.0
+      max: 3.0
+      kieu: "int"
+      chien_luoc_dien: "median"
+    Pedestrian_Crossing-Human_Control:
+      min: 0.0
+      max: 2.0
+      kieu: "int"
+      chien_luoc_dien: "median"
+    Pedestrian_Crossing-Physical_Facilities:
+      min: 0.0
+      max: 9.0
+      kieu: "int"
+      chien_luoc_dien: "median"
+    Vehicle_Location.Restricted_Lane:
+      min: 0.0
+      max: 10.0
+      kieu: "int"
+      chien_luoc_dien: "median"
+
+  cot_danh_muc:
+    - "Accident_Severity"
+    - "Day_of_Week"
+    - "Road_Type"
+    - "Light_Conditions"
+    - "Weather_Conditions"
+    - "Road_Surface_Conditions"
+    - "Urban_or_Rural_Area"
+    - "Junction_Control"
+    - "Junction_Detail"
+    - "InScotland"
+    - "Age_Band_of_Driver"
+    - "Sex_of_Driver"
+    - "Driver_Home_Area_Type"
+    - "Journey_Purpose_of_Driver"
+    - "Junction_Location"
+    - "Propulsion_Code"
+    - "Towing_and_Articulation"
+    - "Vehicle_Leaving_Carriageway"
+    - "Vehicle_Manoeuvre"
+    - "Vehicle_Type"
+    - "Was_Vehicle_Left_Hand_Drive"
+    - "X1st_Point_of_Impact"
+    - "2nd_Road_Class"
+    - "make"
+    - "model"
+
+  cot_chu_hoa:
+    - "make"
+
+  quy_tac_chuan_hoa:
+    Accident_Severity:
+      "slight": "Slight"
+      "serious": "Serious"
+      "fatal": "Fatal"
+    Day_of_Week:
+      "monday": "Monday"
+      "tuesday": "Tuesday"
+      "wednesday": "Wednesday"
+      "thursday": "Thursday"
+      "friday": "Friday"
+      "saturday": "Saturday"
+      "sunday": "Sunday"
+    Road_Type:
+      "single carriageway": "Single carriageway"
+      "dual carriageway": "Dual carriageway"
+      "roundabout": "Roundabout"
+      "one way street": "One way street"
+      "slip road": "Slip road"
+      "unknown": "Unknown"
+    Urban_or_Rural_Area:
+      "urban": "Urban"
+      "rural": "Rural"
+      "unallocated": "Unknown"
+    Sex_of_Driver:
+      "male": "Male"
+      "female": "Female"
+      "not known": "Unknown"
+      "unknown": "Unknown"
+    Journey_Purpose_of_Driver:
+      "not known": "Unknown"
+      "other/not known (2005-10)": "Unknown"
+      "unknown": "Unknown"
+      "journey as part of work": "Journey as part of work"
+      "commuting to/from work": "Commuting to/from work"
+      "taking pupil to/from school": "Taking pupil to/from school"
+      "pupil riding to/from school": "Pupil riding to/from school"
+      "other": "Other"
+    Vehicle_Type:
+      "car": "Car"
+      "taxi/private hire car": "Taxi"
+      "pedal cycle": "Bicycle"
+      "motorcycle 50cc and under": "Motorcycle"
+      "motorcycle 125cc and under": "Motorcycle"
+      "motorcycle over 125cc and up to 500cc": "Motorcycle"
+      "motorcycle over 500cc": "Motorcycle"
+      "motorcycle - unknown cc": "Motorcycle"
+      "electric motorcycle": "Motorcycle"
+      "van / goods 3.5 tonnes mgw or under": "Van / Light goods"
+      "goods over 3.5t. and under 7.5t": "Heavy goods"
+      "goods 7.5 tonnes mgw and over": "Heavy goods"
+      "goods vehicle - unknown weight": "Heavy goods"
+      "bus or coach (17 or more pass seats)": "Bus / Coach"
+      "minibus (8 - 16 passenger seats)": "Minibus"
+      "agricultural vehicle": "Agricultural vehicle"
+      "mobility scooter": "Mobility scooter"
+      "ridden horse": "Ridden horse"
+      "tram": "Tram"
+      "other vehicle": "Other vehicle"
+      "109": "Unknown"
+    make:
+      "vw": "VOLKSWAGEN"
+      "mercedes-benz": "MERCEDES"
+      "mercedes benz": "MERCEDES"
+
+nguon_du_lieu:
+  - ten: "Thong tin vu tai nan (UK)"
+    loai: "csv"
+    duong_dan: "data/raw/Accident_Information.csv"
+  - ten: "Thong tin phuong tien lien quan (UK)"
+    loai: "csv"
+    duong_dan: "data/raw/Vehicle_Information.csv"
+
+nap:
+  ma_hoa_thu_tu:
+    - "utf-8-sig"
+    - "latin1"
+  cot_khoa_hop_nhat: "Accident_Index"
+  kieu_hop_nhat: "inner"
+  tep_trung_gian_hop_nhat: "data/interim/du_lieu_hop_nhat.parquet"
+
+phan_tich:
+  cot_ma_tai_nan: "Accident_Index"
+  cot_gio: "Gio"
+  cot_thu: "Day_of_Week"
+  cot_loai_duong: "Road_Type"
+  cot_loai_phuong_tien: "Vehicle_Type"
+  cot_muc_do: "Accident_Severity"
+  cot_nan_nhan: "Number_of_Casualties"
+  thu_tu_thu:
+    - "Monday"
+    - "Tuesday"
+    - "Wednesday"
+    - "Thursday"
+    - "Friday"
+    - "Saturday"
+    - "Sunday"
+  khung_gio:
+    "00-05h (Dem/Sang som)": [0, 5]
+    "06-09h (Cao diem sang)": [6, 9]
+    "10-15h (Giua ngay)": [10, 15]
+    "16-19h (Cao diem chieu)": [16, 19]
+    "20-23h (Toi)": [20, 23]
+  so_gio_cao_diem_tap_trung: 4
+  top_loai_duong: 5
+  top_loai_phuong_tien: 6
+  gia_tri_loai_tru_xep_hang:
+    - "Unknown"
+
+bieu_do:
+  dpi: 150
+  kich_thuoc_mac_dinh: [11.0, 6.5]
+  ten_tep:
+    nhiet_gio_thu: "h1_nhiet_gio_thu.png"
+    gio_loai_duong: "h2_gio_theo_loai_duong.png"
+    gio_phuong_tien: "h3_gio_theo_loai_phuong_tien.png"
+    tap_trung_cao_diem: "h4_muc_tap_trung_cao_diem.png"

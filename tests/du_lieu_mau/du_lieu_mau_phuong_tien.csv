@@ -1,0 +1,5 @@
+Accident_Index,Vehicle_Reference,Vehicle_Type,Age_Band_of_Driver,Sex_of_Driver,Age_of_Vehicle,make,Year
+200501BS00001,1,Car,26 - 35,Male,3,FORD,2005
+200501BS00002,1,Pedal cycle,36 - 45,Female,5,vw,2005
+200501BS00003,1,Motorcycle 50cc and under,21 - 25,Male,2,HONDA,2005
+200501BS88888,1,Car,46 - 55,Male,4,BMW,2005
