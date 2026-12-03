@@ -1,3 +1,5 @@
+"""Khung nap va hop nhat du lieu CSV, JSON, Parquet tu cac nguon."""
+
 from pathlib import Path
 import pandas as pd
 
@@ -13,7 +15,7 @@ def doc_csv(duong_dan, chunksize=None):
 
     return pd.read_csv(
         duong_dan,
-        encoding="utf-8-sig",
+        encoding="latin1",
         chunksize=chunksize
     )
 
@@ -28,3 +30,23 @@ def nap_phuong_tien(chunksize=None):
     """Load Vehicle_Information.csv."""
     duong_dan = RAW_DIR / "Vehicle_Information.csv"
     return doc_csv(duong_dan, chunksize)
+
+
+def hop_nhat_du_lieu(df_tn, df_pt, how='inner'):
+    """Hop nhat du lieu tai nan va phuong tien."""
+
+    if 'Accident_Index' not in df_tn.columns:
+        raise ValueError("df_tn khong co cot Accident_Index")
+
+    if 'Accident_Index' not in df_pt.columns:
+        raise ValueError("df_pt khong co cot Accident_Index")
+
+    df = pd.merge(
+        df_tn,
+        df_pt,
+        on='Accident_Index',
+        how=how,
+        suffixes=('_tai_nan', '_phuong_tien')
+    )
+
+    return df
