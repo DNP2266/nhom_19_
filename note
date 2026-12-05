@@ -1,0 +1,76 @@
+=================== research question ==============================
+Tỷ lệ tai nạn nghiêm trọng trên tổng số vụ trong từng nhóm tuổi xe, từng loại đường và từng tổ hợp của hai yếu tố.
+Xây dựng nhóm tuổi phương tiện từ tuổi xe; phân nhóm loại đường theo thông tin có trong bộ dữ liệu.
+
+Single carriageway KHÔNG PHẢI là đường 1 chiều (đường 1 chiều tiếng Anh là One-way street).
+• Carriageway nghĩa là phần mặt đường xe chạy (dải mặt đường).
+• Single carriageway nghĩa là đường chỉ có 1 dải mặt đường duy nhất cho cả 2 chiều xe ngược nhau cùng chạy chung trên đó (không có dải phân cách cứng ở giữa).
+Vì xe từ hai hướng ngược nhau cùng chạy trên một mặt đường liền mạch:
+1. Không có rào chắn ở giữa: Hai luồng xe ngược chiều chỉ cách nhau một vạch sơn mỏng. Nếu một tài xế ngủ gật, nổ lốp hoặc mất lái ở tốc độ gần 100 km/h, xe sẽ lao thẳng sang phần đường đối diện.
+2. Phải lấn sang làn ngược chiều để vượt: Muốn vượt xe chậm phía trước, tài xế bắt buộc phải đánh lái sang phần đường của xe đang lao tới từ hướng ngược lại. Chỉ cần tính toán sai khoảng cách hoặc vượt ở khúc cua khuất tầm nhìn là hai xe sẽ đâm trực diện vào nhau.
+
+==============================Dữ Liệu======================
+1. phương tiện
+
+* chuẩn hóa tên cột là string
+Not known	                    Chuyển NaN
+Other/Not known (2005-10)	    Chuyển NaN
+Data missing or out of range	Chuyển NaN
+
+Cot: Vehicle_Type (cần xử lý kĩ 109, 106, 108)
+
+1. Phương tiện (Vehicle_Information)
+Các giá trị cần chuyển NaN:
+Cột	Giá trị
+Age_Band_of_Driver	            Data missing or out of range
+Driver_Home_Area_Type	        Data missing or out of range
+Hit_Object_in_Carriageway	    Data missing or out of range
+Hit_Object_off_Carriageway	    Data missing or out of range
+Journey_Purpose_of_Driver	    Not known, Other/Not known (2005-10), Data missing or out of range
+Junction_Location	            Data missing or out of range
+Sex_of_Driver	                Not known, Data missing or out of range
+Skidding_and_Overturning	    Data missing or out of range
+Towing_and_Articulation	        Data missing or out of range
+Vehicle_Leaving_Carriageway	    Data missing or out of range
+Vehicle_Manoeuvre	            Data missing or out of range
+Vehicle_Type	                Data missing or out of range
+Was_Vehicle_Left_Hand_Drive	    Data missing or out of range
+X1st_Point_of_Impact	        Data missing or out of range
+
+
+Chuẩn hóa dữ liệu:
+- make: chuẩn hóa chữ hoa/thường, khoảng trắng.
+- model: chuẩn hóa chữ hoa/thường, khoảng trắng.
+- Propulsion_Code: chuẩn hóa kiểu string.
+Cần kiểm tra thêm:
+- Vehicle_Type: kiểm tra kỹ các mã 109, 106, 108 trước khi thay đổi.
+- Vehicle_Leaving_Carriageway: kiểm tra lỗi viết tắt centrl res.
+- model: kiểm tra các giá trị NaN và MISSING.
+
+
+2. Tai nạn (Accident_Information)
+Các giá trị cần chuyển NaN:
+Cột	Giá trị
+Carriageway_Hazards	            Data missing or out of range
+Junction_Control	            Data missing or out of range
+Junction_Detail	                Data missing or out of range
+Light_Conditions	            Data missing or out of range
+Road_Surface_Conditions	        Data missing or out of range
+Road_Type	                    Data missing or out of range, Unknown
+Special_Conditions_at_Site	    Data missing or out of range
+Weather_Conditions	            Data missing or out of range, Unknown
+Urban_or_Rural_Area	            Unallocated
+
+
+Chuẩn hóa kiểu dữ liệu:
+- Date: chuyển sang datetime.
+- Time: chuẩn hóa dạng HH:MM.
+- Day_of_Week: chuẩn hóa thành string.
+- LSOA_of_Accident_Location: giữ kiểu string.
+Các cột còn lại: Giữ nguyên giá trị, chỉ kiểm tra khoảng trắng thừa.
+
+Lưu ý: Accident_Severity, 1st_Road_Class, 2nd_Road_Class không cần thay đổi giá trị.
+
+
+
+

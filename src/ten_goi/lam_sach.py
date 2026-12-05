@@ -13,11 +13,12 @@ class GiaTriThieu:
             '', 'NA', 'N/A', 'NaN',
             'NULL', 'None'
         ]
-        for cot in df.select_dtypes(include=['number']).columns:
-            df[cot] = df[cot].replace([float('inf'), float('-inf')], pd.NA)
+        df = df.replace(cac_gia_tri_thieu, pd.NA)
 
+        for cot in df.select_dtypes(include=['number']).columns:
             df[cot] = df[cot].replace(
-                cac_gia_tri_thieu, pd.NA
+                [float('inf'), float('-inf')],
+                pd.NA
             )
 
         return df
